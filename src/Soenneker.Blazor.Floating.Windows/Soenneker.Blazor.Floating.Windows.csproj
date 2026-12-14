@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
+        <!-- Keep runtime async disabled because this library is used directly or indirectly by Blazor. -->
         <IsAotCompatible>true</IsAotCompatible>
         <Nullable>enable</Nullable>
         <Platforms>AnyCPU</Platforms>
@@ -53,9 +54,9 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
 <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.481" />
-        <PackageReference Include="Soenneker.Blazor.Interops.Floating" Version="11.0.242" />
-<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.181" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2855" />
+        <PackageReference Include="Soenneker.Blazor.Interops.Floating" Version="11.0.243" />
+<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.183" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2856" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.Floating.Windows.TrimSmoke" />
@@ -64,6 +65,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.16" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.153" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.156" PrivateAssets="all" />
     </ItemGroup>
 </Project>
