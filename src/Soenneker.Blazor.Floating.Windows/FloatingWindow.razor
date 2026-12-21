@@ -1,5 +1,5 @@
 @using System.Threading
-@using System.Text
+@using System.Runtime.CompilerServices
 @using Soenneker.Blazor.Extensions.EventCallback
 @using Soenneker.Blazor.Floating.Windows.Abstract
 @using Soenneker.Blazor.Floating.Windows.Options
@@ -367,31 +367,36 @@
     private string GetWindowStyles()
     {
         FloatingWindowStyleOptions style = ResolvedStyleOptions;
-        var builder = new StringBuilder(1024);
-        builder.Append($"background-color: {style.BackgroundColor}");
-        builder.Append($"; border: {style.BorderWidth} solid {style.BorderColor}");
-        builder.Append($"; border-radius: {style.BorderRadius}");
-        builder.Append($"; box-shadow: {style.BoxShadow}");
-        builder.Append($"; color: {style.TextColor}");
-        builder.Append($"; font-family: {style.FontFamily}");
-        builder.Append($"; font-size: {style.FontSize}");
-        builder.Append($"; line-height: {style.LineHeight}");
-        builder.Append($"; min-width: {style.MinWidth}");
-        builder.Append($"; min-height: {style.MinHeight}");
-        builder.Append($"; z-index: {style.ZIndex}");
-        builder.Append($"; transition: opacity {style.TransitionDuration} {style.TransitionTimingFunction}, transform {style.TransitionDuration} {style.TransitionTimingFunction}");
-        builder.Append($"; --close-button-hover-bg: {style.CloseButtonHoverBackgroundColor}");
-        builder.Append($"; --close-button-active-bg: {style.CloseButtonActiveBackgroundColor}");
-        builder.Append($"; --resize-handle-hover-bg: {style.ResizeHandleHoverBackgroundColor}");
-        builder.Append($"; --focus-box-shadow: {style.BoxShadow}, 0 0 0 {style.FocusBorderWidth} {style.FocusBorderColor}");
+        DefaultInterpolatedStringHandler builder =
+            $"background-color: {style.BackgroundColor}" +
+            $"; border: {style.BorderWidth} solid {style.BorderColor}" +
+            $"; border-radius: {style.BorderRadius}" +
+            $"; box-shadow: {style.BoxShadow}" +
+            $"; color: {style.TextColor}" +
+            $"; font-family: {style.FontFamily}" +
+            $"; font-size: {style.FontSize}" +
+            $"; line-height: {style.LineHeight}" +
+            $"; min-width: {style.MinWidth}" +
+            $"; min-height: {style.MinHeight}" +
+            $"; z-index: {style.ZIndex}" +
+            $"; transition: opacity {style.TransitionDuration} {style.TransitionTimingFunction}, transform {style.TransitionDuration} {style.TransitionTimingFunction}" +
+            $"; --close-button-hover-bg: {style.CloseButtonHoverBackgroundColor}" +
+            $"; --close-button-active-bg: {style.CloseButtonActiveBackgroundColor}" +
+            $"; --resize-handle-hover-bg: {style.ResizeHandleHoverBackgroundColor}" +
+            $"; --focus-box-shadow: {style.BoxShadow}, 0 0 0 {style.FocusBorderWidth} {style.FocusBorderColor}";
 
-        if (style.CustomStyles != null)
+        if (style.CustomStyles is not null)
         {
             foreach (KeyValuePair<string, string> customStyle in style.CustomStyles)
-                builder.Append($"; {customStyle.Key}: {customStyle.Value}");
+            {
+                builder.AppendLiteral("; ");
+                builder.AppendFormatted(customStyle.Key);
+                builder.AppendLiteral(": ");
+                builder.AppendFormatted(customStyle.Value);
+            }
         }
 
-        return builder.ToString();
+        return builder.ToStringAndClear();
     }
 
     private string GetTitleBarStyles()
