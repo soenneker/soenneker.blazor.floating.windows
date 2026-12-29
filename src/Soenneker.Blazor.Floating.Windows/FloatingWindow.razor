@@ -16,7 +16,7 @@
 @inherits Soenneker.Lepton.Suite.LeptonCancellableIdentifiableContentElement
 @implements IFloatingWindow
 
-<div id="@Id!" class="floating-window @(_visible ? "visible" : "") @(ResolvedStyleOptions.CustomClass)" style="@GetWindowStyles()" data-dark-mode="@(ResolvedStyleOptions.UseDarkMode ? "true" : "false")" >
+<div id="@Id" class="floating-window @(_visible ? "visible" : "") @(ResolvedStyleOptions.CustomClass)" style="@GetWindowStyles()" data-dark-mode="@(ResolvedStyleOptions.UseDarkMode ? "true" : "false")" >
     @if ((ShowTitleBar ?? Options.ShowTitleBar))
     {
         <div class="floating-window-titlebar" style="@GetTitleBarStyles()" >
