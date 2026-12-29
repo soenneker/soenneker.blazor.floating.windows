@@ -55,16 +55,16 @@
         <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
 <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.483" />
         <PackageReference Include="Soenneker.Blazor.Interops.Floating" Version="11.0.276" />
-<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.199" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2880" />
+<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.200" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2881" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.Floating.Windows.TrimSmoke" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.22" />
+        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.23" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.193" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.195" PrivateAssets="all" />
     </ItemGroup>
 </Project>
